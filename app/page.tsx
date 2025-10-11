@@ -1,103 +1,124 @@
+"use client";
 import Image from "next/image";
+import "./globals.css";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main>
+      {/* ✅ 顶部导航栏 */}
+      <nav className="navbar">
+        <div className="nav-container">
+          <div className="logo">凤歌 · FENGER</div>
+          <ul className="nav-menu">
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#skills">我的技能</a></li>
+            <li><a href="#achievements">我的成就</a></li>
+            <li><a href="#works">AI作品</a></li>
+            <li><a href="#contact">联系我</a></li>
+          </ul>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      </nav>
+
+      {/* ✅ Hero 区（全屏） */}
+      <header className="hero full-screen">
+        <div className="hero-content">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/images/avatar.png"
+            alt="凤歌头像"
+            width={150}
+            height={150}
+            className="avatar-large"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+          <h1>你好，我是凤歌</h1>
+          <p className="subtitle">企业财务总监 · AI创作者 · 两个女儿的妈妈</p>
+          <a href="#about" className="btn">了解更多</a>
+        </div>
+      </header>
+
+      {/* ✅ 关于我（卡片化） */}
+      <section id="about" className="section alt">
+        <h2>关于我</h2>
+        <div className="card-grid">
+          <div className="card"><p>国家高新企业初创合伙人</p></div>
+          <div className="card"><p>18年高新企业财务总监</p></div>
+          <div className="card"><p>终身学习的践行者</p></div>
+          <div className="card"><p>两个女儿的妈妈</p></div>
+          <div className="card"><p>10年校级家委</p></div>
+        </div>
+      </section>
+
+      {/* ✅ 我的技能（卡片化） */}
+      <section id="skills" className="section">
+        <h2>我的技能</h2>
+        <div className="card-grid">
+          <div className="card"><p>精通企业财税规划及风控管理</p></div>
+          <div className="card"><p>熟悉中小制造业业务全流程</p></div>
+          <div className="card"><p>鼎捷易飞 ERP 系统维护</p></div>
+          <div className="card"><p>善于整合多方资源与需求</p></div>
+          <div className="card"><p>AI初级技能：AI数据分析、AI写作、AI视频、AI智能体、AI编程</p></div>
+        </div>
+      </section>
+
+      {/* ✅ 我的成就（卡片化） */}
+      <section id="achievements" className="section alt">
+        <h2>我的成就</h2>
+        <div className="card-grid">
+          <div className="card"><p>来深圳3年内完成结婚、买房、生子三件人生大事</p></div>
+          <div className="card"><p>拥有两个优秀又活泼的女儿</p></div>
+          <div className="card"><p>企业经营巅峰期年营收超1亿元</p></div>
+          <div className="card"><p>多次“优秀家委”荣誉</p></div>
+          <div className="card"><p>AI写作加强营15天变现4位数</p></div>
+        </div>
+      </section>
+
+      {/* ✅ AI作品（统一卡片风格） */}
+      <section id="works" className="section">
+        <h2>AI作品</h2>
+        <div className="card-grid">
+          <div className="card">
+            <h3>AI视频</h3>
+            <p>沪教版英语同步课堂动画36集</p>
+          </div>
+          <div className="card">
+            <h3>AI智能体</h3>
+            <p>coze治愈系老奶奶工作流，n8n批量AI艺术工厂</p>
+          </div>
+          <div className="card">
+            <h3>AI编程</h3>
+            <p>黄金挖矿H5游戏，代办事项应用，英语单词记忆助手</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ 联系我（横向排版） */}
+      <section id="contact" className="section contact">
+        <h2>联系我</h2>
+        <div className="contact-row">
           <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+            src="/images/avatar.png"
+            alt="头像"
+            width={80}
+            height={80}
+            className="contact-avatar"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+          <div className="contact-info">
+            <p>📱 18566269627</p>
+            <p>📧 83812462@qq.com</p>
+          </div>
           <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+            src="/images/wechat-qrcode.png"
+            alt="微信二维码"
+            width={100}
+            height={100}
+            className="contact-qr"
           />
-          Go to nextjs.org →
-        </a>
+        </div>
+      </section>
+
+      {/* ✅ 页脚 */}
+      <footer>
+        <p>© 2025 凤歌 | Made with ❤️ by AI</p>
       </footer>
-    </div>
+    </main>
   );
 }
